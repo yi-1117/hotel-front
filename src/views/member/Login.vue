@@ -106,7 +106,7 @@ const loginMember = async () => {
       password: password.value,
     });
 
-    const { memberId, status, message } = response.data;
+    const { memberId, status, message, token } = response.data;
 
     if (!memberId) throw new Error("後端未回傳 memberId");
 
@@ -130,6 +130,9 @@ const loginMember = async () => {
       });
       return;
     }
+
+    // ✅ 儲存後端回傳的 JWT，後續請求會自動帶上 Authorization header
+    authStore.setToken(token);
 
     // ✅ 共用邏輯
     await handleLoginSuccess(memberId);

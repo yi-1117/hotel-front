@@ -27,6 +27,7 @@ import {
 import { faLine } from "@fortawesome/free-brands-svg-icons";
 import '@fortawesome/fontawesome-free/css/all.css'; //WY加的 很好用
 import { useEAuthStore } from "@/stores/e_auth.js";
+import "@/plugins/axiosAuth.js"; // 全域 axios 攔截器，自動帶上 JWT
 
 // 判斷當前路徑
 const currentPath = window.location.pathname;

@@ -86,7 +86,7 @@ const earnedPoints = computed(() => Math.floor(orderStore.totalPaymentBeforeUsed
 const fetchMemberPoints = async () => {
   try {
     console.log(memberId);
-    const response = await axios.get(`${API_BASE_URL}/points/get/${memberId}`);
+    const response = await axios.get(`${API_BASE_URL}/api/points/get/${memberId}`);
     memberPoints.value = parseInt(response.data.success, 10);
   } catch (error) {
     console.error("獲取積分失敗", error);
@@ -138,12 +138,12 @@ const submitOrder = async () => {
   try {
     // 扣除積分
     if (pointsToUse.value > 0) {
-      await axios.post(`${API_BASE_URL}/points/reduce/${memberId}/${pointsToUse.value}`);
+      await axios.post(`${API_BASE_URL}/api/points/reduce/${memberId}/${pointsToUse.value}`);
     }
 
     // 增加積分
     if (earnedPoints.value > 0) {
-      await axios.post(`${API_BASE_URL}/points/add/${memberId}/${earnedPoints.value}`);
+      await axios.post(`${API_BASE_URL}/api/points/add/${memberId}/${earnedPoints.value}`);
     }
 
     console.log("orderPayload",orderPayload);

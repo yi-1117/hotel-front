@@ -137,7 +137,7 @@
 // 獲取會員點數
 const fetchPoints = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/points/get/${props.memberId}`); // 使用會員 ID 獲取點數
+    const response = await axios.get(`${API_BASE_URL}/api/points/get/${props.memberId}`); // 使用會員 ID 獲取點數
     console.log(response.data);
     currentPoints.value = response.data.success; // 假設 API 返回的數據中有 points 欄位
 

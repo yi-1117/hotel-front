@@ -393,8 +393,11 @@ const verificationStatus = ref(null);
 const bindLineAccount = () => {
   const lineLoginUrl = "https://access.line.me/oauth2/v2.1/authorize";
   const clientId = "2006867912";
+  // 不能用 API_BASE_URL（刻意留空、走代理用的相對路徑）：LINE 不知道目前頁面的 origin，
+  // 這裡一定要是完整網址，且必須跟後端 line.redirect.uri（application.properties）
+  // 以及 LINE Developers Console 登記的 Callback URL 三邊逐字一致，缺一個都會 400。
   const redirectUri = encodeURIComponent(
-    `${API_BASE_URL}/api/line-login/callback`
+    "http://localhost:8080/api/line-login/callback"
   );
   const state = crypto.randomUUID(); // 隨機產生防 CSRF
   const scope = "profile openid";
@@ -719,12 +722,8 @@ const submitDetails = async () => {
     );
     console.log("詳細資料提交成功:", detailsResponse.data);
 
-    Swal.fire({
-      title: "資料提交成功",
-      text: "您的詳細資料已提交。",
-      icon: "success",
-      confirmButtonText: "確定",
-    });
+    // resetForm() 會 $reset() 整個 store（含 memberId），要在那之前先保留下來
+    const registeredMemberId = memberId.value;
 
     // 註冊完成後，調用 store 的 completeRegistration 方法
     registrationStore.completeRegistration();
@@ -733,8 +732,24 @@ const submitDetails = async () => {
     registrationStore.resetForm();
     localStorage.removeItem("registrationStore");
 
-    // 導航到登入頁面
-    router.push("/member-center/login");
+    // complete-password 那一步其實已經拿到一組有效 JWT（registrationToken），
+    // 沿用 Login.vue handleLoginSuccess 同一套作法直接建立登入 session，
+    // 不必再讓使用者用剛設好的帳密重新登入一次。
+    authStore.setToken(registrationToken.value);
+    const memberDetailsResponse = await axios.get(
+      `${API_BASE_URL}/api/members/details/${registeredMemberId}`
+    );
+    authStore.setMemberDetails(memberDetailsResponse.data);
+
+    Swal.fire({
+      title: "註冊完成",
+      text: `歡迎加入，${memberDetailsResponse.data.fullName}！`,
+      icon: "success",
+      confirmButtonText: "確定",
+    });
+
+    // 導向會員中心，而不是登入頁
+    router.push(`/profile/${registeredMemberId}`);
   } catch (error) {
     console.error("提交失敗:", error);
 

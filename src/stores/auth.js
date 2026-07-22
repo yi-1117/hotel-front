@@ -10,6 +10,7 @@ export const useAuthStore = defineStore("auth", {
     isLoggedIn: false,
     memberId: null,
     shoppingCartId: null,
+    token: null,
 
   }),
   actions: {
@@ -17,6 +18,7 @@ export const useAuthStore = defineStore("auth", {
       const savedMemberId = localStorage.getItem("memberId");
       this.isLoggedIn = !!savedMemberId;
       this.memberId = savedMemberId;
+      this.token = localStorage.getItem("token");
 
       // 獲取會員的購物車 ID
       if (this.isLoggedIn) {
@@ -25,6 +27,16 @@ export const useAuthStore = defineStore("auth", {
         await cartStore.fetchCartItems(); // 獲取購物車資料
       }
 
+    },
+
+    // 登入成功後儲存後端回傳的 JWT
+    setToken(token) {
+      this.token = token;
+      if (token) {
+        localStorage.setItem("token", token);
+      } else {
+        localStorage.removeItem("token");
+      }
     },
 
     async fetchShoppingCartId(memberId) {
@@ -68,6 +80,8 @@ export const useAuthStore = defineStore("auth", {
       localStorage.removeItem("memberId");
       this.shoppingCartId = null; // 清空購物車 ID
       localStorage.removeItem("memberName");
+      this.token = null;
+      localStorage.removeItem("token");
     },
   },
 });

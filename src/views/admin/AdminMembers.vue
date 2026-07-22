@@ -384,7 +384,7 @@ const getMemberDetails = async (memberId) => {
 
     try {
     const pointsresponse = await axios.get(
-      `${API_BASE_URL}/points/get/${response.data.memberId}`
+      `${API_BASE_URL}/api/points/get/${response.data.memberId}`
     );
     userPoints.value = pointsresponse.data.success; // 假設返回的資料結構中有 'points' 欄位
   } catch (error) {

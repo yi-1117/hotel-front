@@ -139,7 +139,7 @@ export default {
       if (this.employee && this.employee.profilePicture) {
         let rawPath = this.employee.profilePicture;
         let fileName = rawPath.substring(rawPath.lastIndexOf("/") + 1);
-        this.imagePreview = `${API_BASE_URL}/employee/profile_pictures/${this.employee.employeeId}/${fileName}?timestamp=${new Date().getTime()}`;
+        this.imagePreview = `${API_BASE_URL}/api/employee/profile_pictures/${this.employee.employeeId}/${fileName}?timestamp=${new Date().getTime()}`;
           } else {
             this.imagePreview = defaultAvatar;
           }
@@ -205,7 +205,7 @@ export default {
         }
       try {
         const response = await axios.post(
-          `${API_BASE_URL}/employee/update/${this.employee.employeeId}`,
+          `${API_BASE_URL}/api/employee/update/${this.employee.employeeId}`,
           this.employee
         );
         if (response.data.status === 'success') {
@@ -213,7 +213,7 @@ export default {
             const formData = new FormData();
             const fileInput = this.$refs.fileInput.files[0];
             formData.append('file', fileInput);
-            const uploadPicResponse = await axios.post(`${API_BASE_URL}/employee/upload-profile-picture/${this.employee.employeeId}`, formData, {
+            const uploadPicResponse = await axios.post(`${API_BASE_URL}/api/employee/upload-profile-picture/${this.employee.employeeId}`, formData, {
             headers: {'Content-Type': 'multipart/form-data',}});
           if (uploadPicResponse.data.status === 'success') {
             Swal.fire({
@@ -253,7 +253,7 @@ export default {
   }).then(async (result) => {
     if (result.isConfirmed) {
       try {
-        const response = await axios.delete(`${API_BASE_URL}/employee/${this.employee.employeeId}`);
+        const response = await axios.delete(`${API_BASE_URL}/api/employee/${this.employee.employeeId}`);
         if (response.data.status === "success") {
           Swal.fire({
             title: "刪除成功",
@@ -329,7 +329,7 @@ export default {
           const { oldPassword, newPassword } = result.value;
           
           try {
-            const response = await axios.put(`${API_BASE_URL}/employee/change-password`, {
+            const response = await axios.put(`${API_BASE_URL}/api/employee/change-password`, {
               employeeId: this.employee.employeeId,
               oldPassword,
               newPassword,

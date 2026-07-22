@@ -48,7 +48,7 @@
     },
     async fetchEmployees() {
             try {
-                const response = await axios.get(`${API_BASE_URL}/employee/findAllEmployee?page=${this.page - 1}&size=${this.size}`);
+                const response = await axios.get(`${API_BASE_URL}/api/employee/findAllEmployee?page=${this.page - 1}&size=${this.size}`);
                 if (response.data.status === "success") {
                     this.employees = Array.isArray(response.data.data) ? response.data.data : [response.data.data]; 
                     this.totalPages = Math.ceil(response.data.totalItems / this.size); // 計算總頁數

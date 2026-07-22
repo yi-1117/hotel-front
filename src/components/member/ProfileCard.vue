@@ -174,7 +174,7 @@ const getProfilePicture = () => {
 const fetchUserPoints = async () => {
   try {
     const response = await axios.get(
-      `${API_BASE_URL}/points/get/${props.memberId}`
+      `${API_BASE_URL}/api/points/get/${props.memberId}`
     );
     userPoints.value = response.data.success; // 假設返回的資料結構中有 'points' 欄位
   } catch (error) {

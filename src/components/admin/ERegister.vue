@@ -162,12 +162,12 @@ import { useRouter } from 'vue-router';
             return; // 若電話號碼格式錯誤，停止執行後續的註冊操作
         }
 
-            const response = await axios.post(`${API_BASE_URL}/employee/register`, this.employee);
+            const response = await axios.post(`${API_BASE_URL}/api/employee/register`, this.employee);
             const passwordJson ={
                     "employeeId":response.data.employeeId,
                     "password": this.employee.password,
                 }
-            const Passwordresponse = await axios.post(`${API_BASE_URL}/employee/complete-password`,passwordJson);
+            const Passwordresponse = await axios.post(`${API_BASE_URL}/api/employee/complete-password`,passwordJson);
             if (response.data.status === 'success' && Passwordresponse.data.status === 'success') {
                 Swal.fire({
                     title: "註冊成功",
@@ -182,7 +182,7 @@ import { useRouter } from 'vue-router';
                         const fileInput = this.$refs.fileInput.files[0];
                         formData.append('file', fileInput);
                         // 上傳圖片
-                        const uploadPicResponse = await axios.post(`${API_BASE_URL}/employee/upload-profile-picture/${response.data.employeeId}`, formData, {
+                        const uploadPicResponse = await axios.post(`${API_BASE_URL}/api/employee/upload-profile-picture/${response.data.employeeId}`, formData, {
                             headers: {
                                 'Content-Type': 'multipart/form-data',
                             },

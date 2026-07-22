@@ -139,14 +139,14 @@
         return;
       }
       try {
-        const response = await axios.get(`${API_BASE_URL}/employee/${employeeId}`);
+        const response = await axios.get(`${API_BASE_URL}/api/employee/${employeeId}`);
         this.employee = response.data.employee; // 存入員工數據
 
         // 設定頭像
         if (this.employee.profilePicture) {
           let rawPath = this.employee.profilePicture;
           let fileName = rawPath.substring(rawPath.lastIndexOf("/") + 1);
-          this.imagePreview = `${API_BASE_URL}/employee/profile_pictures/${employeeId}/${fileName}?timestamp=${new Date().getTime()}`;
+          this.imagePreview = `${API_BASE_URL}/api/employee/profile_pictures/${employeeId}/${fileName}?timestamp=${new Date().getTime()}`;
         } else {
           this.imagePreview = defaultAvatar;
         }
@@ -183,7 +183,7 @@
       if (this.employee && this.employee.profilePicture) {
         let rawPath = this.employee.profilePicture;
         let fileName = rawPath.substring(rawPath.lastIndexOf("/") + 1);
-        this.imagePreview = `${API_BASE_URL}/employee/profile_pictures/${this.employee.employeeId}/${fileName}?timestamp=${new Date().getTime()}`;
+        this.imagePreview = `${API_BASE_URL}/api/employee/profile_pictures/${this.employee.employeeId}/${fileName}?timestamp=${new Date().getTime()}`;
           } else {
             this.imagePreview = defaultAvatar;
           }
@@ -240,13 +240,13 @@
             return; // 若電話號碼格式錯誤，停止執行後續的註冊操作
         }
       try {
-        const response = await axios.post(`${API_BASE_URL}/employee/update/${this.employee.employeeId}`,this.employee);
+        const response = await axios.post(`${API_BASE_URL}/api/employee/update/${this.employee.employeeId}`,this.employee);
         if (response.data.status === 'success') {
           if (this.imagePreview) {
             const formData = new FormData();
             const fileInput = this.$refs.fileInput.files[0];
             formData.append('file', fileInput);
-            const uploadPicResponse = await axios.post(`${API_BASE_URL}/employee/upload-profile-picture/${this.employee.employeeId}`, formData, {
+            const uploadPicResponse = await axios.post(`${API_BASE_URL}/api/employee/upload-profile-picture/${this.employee.employeeId}`, formData, {
             headers: {'Content-Type': 'multipart/form-data',}});
           if (uploadPicResponse.data.status === 'success') {
             Swal.fire({
@@ -321,7 +321,7 @@
       const localresetToken=localStorage.getItem("EresetToken")
       
       try {
-        const response = await axios.post(`${API_BASE_URL}/employee/password/reset?token=${localresetToken}`, {
+        const response = await axios.post(`${API_BASE_URL}/api/employee/password/reset?token=${localresetToken}`, {
           employeeId: this.employee.employeeId,
           oldPassword,
           newPassword,
@@ -357,7 +357,7 @@
 async sendVerificationCode() {
   try {
     const employeeId = this.employee.employeeId;  // 確保獲取正確的員工 ID
-    const response = await axios.post(`${API_BASE_URL}/employee/password-reset-request?employeeId=${employeeId}`);
+    const response = await axios.post(`${API_BASE_URL}/api/employee/password-reset-request?employeeId=${employeeId}`);
     if (response.data.status === 'success' && response.data.resetToken) {
       this.resetToken = response.data.resetToken;
       localStorage.setItem("EresetToken",response.data.resetToken);

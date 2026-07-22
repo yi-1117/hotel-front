@@ -38,11 +38,11 @@ export default {
 
     const login = async () => {
       try {
-        const response = await axios.post(`${API_BASE_URL}/employee/login`, {
+        const response = await axios.post(`${API_BASE_URL}/api/employee/login`, {
           email: email.value,
           password: password.value,
         });
-        const getEmployee = await axios.get(`${API_BASE_URL}/employee/${response.data.employeeId}`)
+        const getEmployee = await axios.get(`${API_BASE_URL}/api/employee/${response.data.employeeId}`)
         if (response.data.employeeId) {
           // 儲存員工 ID 到 store 和 localStorage
           eAuthStore.setEmployee(

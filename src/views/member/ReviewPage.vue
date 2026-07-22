@@ -152,7 +152,7 @@ onMounted(async () => {
 
 const fetchReviews = async () => {
   try {
-    const response = await axios.get("http://localhost:8080/api/reviews");
+    const response = await axios.get("/api/reviews");
     reviews.value = response.data;
     // 平行載入所有評論的留言
     await Promise.all(reviews.value.map((r) => fetchComments(r.reviewId)));
@@ -164,7 +164,7 @@ const fetchReviews = async () => {
 const fetchComments = async (reviewId) => {
   try {
     const res = await axios.get(
-      `http://localhost:8080/api/review-comments/with-replies/${reviewId}`
+      `/api/review-comments/with-replies/${reviewId}`
     );
     commentsByReview[reviewId] = res.data;
   } catch (error) {
@@ -175,7 +175,7 @@ const fetchComments = async (reviewId) => {
 const submitReview = async () => {
   if (!isLoggedIn.value) return alert("請先登入");
   try {
-    await axios.post("http://localhost:8080/api/reviews", {
+    await axios.post("/api/reviews", {
       member: { memberId: memberId.value },
       rating: newRating.value,
       comment: newComment.value,
@@ -195,7 +195,7 @@ const toggleLike = async (reviewId) => {
   if (!isLoggedIn.value) return alert("請先登入");
   try {
     await axios.post(
-      `http://localhost:8080/api/review-likes/toggle?reviewId=${reviewId}&memberId=${memberId.value}`
+      `/api/review-likes/toggle?reviewId=${reviewId}&memberId=${memberId.value}`
     );
     await fetchReviews();
   } catch (error) {
@@ -209,7 +209,7 @@ const submitComment = async (reviewId) => {
   const content = newCommentInputs[reviewId];
   if (!content?.trim()) return;
   try {
-    await axios.post("http://localhost:8080/api/review-comments/add", {
+    await axios.post("/api/review-comments/add", {
       review: { reviewId },
       member: { memberId: memberId.value },
       content,
@@ -244,7 +244,7 @@ const submitReply = async () => {
   if (!replyContent.value.trim() || !replyTarget.value) return;
   const { reviewId, rootCommentId, replyToMemberId } = replyTarget.value;
   try {
-    await axios.post("http://localhost:8080/api/review-comments/add", {
+    await axios.post("/api/review-comments/add", {
       review: { reviewId },
       member: { memberId: memberId.value },
       content: replyContent.value,
